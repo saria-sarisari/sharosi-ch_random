@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>sharoshi-ch_random</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>健康保険法 高額療養費 計算クイズ</title>
+
+<!-- ============================= -->
+<!-- 機能追加：ランダム出題＋正答率表示 -->
+<!-- 1. 毎回ランダムで1問ずつ出題 -->
+<!-- 2. 回答すると正誤＋解説表示 -->
+<!-- 3. 正解率・解答数を画面上に表示 -->
+<!-- 4. 「次の問題」でランダム継続 -->
+<!-- ============================= -->
+
+<style>
+body{font-family:sans-serif;line-height:1.6;padding:20px;background:#f7f7f7}
+.card{background:#fff;padding:16px;margin-bottom:20px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.08)}
+button{margin-top:10px;padding:6px 12px}
+.correct{color:green;font-weight:bold}
+.wrong{color:red;font-weight:bold}
+.explain{margin-top:8px;background:#f0f0f0;padding:10px;border-radius:6px}
+.score{font-size:18px;margin-bottom:10px}
+</style>
+</head>
+<body>
+
+<h1>健康保険法：高額療養費 ランダムクイズ🔥</h1>
+<div class="score" id="score"></div>
+<div id="quiz"></div>
+<button onclick="nextQuestion()">次の問題</button>
+
+<script>
+// =============================
+// 問題データ
+// =============================
+const questions = [
+{q:"70歳未満・標準報酬月額28万円、医療費総額80万円の自己負担限度額はいくら？",type:"input",answer:"85430",explain:"80,100＋(800,000−267,000)×1%＝85,430円"},
+{q:"70歳未満・住民税非課税世帯の限度額は？",type:"input",answer:"35400",explain:"低所得者35,400円"},
+{q:"多数該当（一般・70歳未満）の限度額は？",type:"input",answer:"44400",explain:"多数該当44,400円"},
+{q:"合算対象となる自己負担は？",type:"input",answer:"21000",explain:"21,000円以上"},
+{q:"70歳未満・標準報酬28万円、医療費100万円の限度額は？",type:"choice",choices:["87,430","85,430","80,100","44,400","150,000"],answer:"87,430",explain:"80,100＋(1,000,000−267,000)×1%＝87,430円"},
+{q:"多数該当は何回目から？",type:"choice",choices:["2回目","3回目","4回目以降","5回目","6回目"],answer:"4回目以降",explain:"4回目以降"},
+{q:"70歳以上一般の外来限度額は？",type:"choice",choices:["18,000","57,600","144,000","80,100","44,400"],answer:"18,000",explain:"外来18,000円"},
+{q:"70歳以上一般の年間外来上限は？",type:"choice",choices:["144,000","120,000","180,000","57,600","36,000"],answer:"144,000",explain:"年間144,000円"}
+];
+
+let total=0;
+let correct=0;
+let current=null;
+
+function updateScore(){
+const rate= total===0?0:Math.round((correct/total)*100);
+document.getElementById("score").innerText=`解答数：${total}　正解：${correct}　正答率：${rate}%`;
+}
+
+function nextQuestion(){
+const quiz=document.getElementById("quiz");
+quiz.innerHTML="";
+current=questions[Math.floor(Math.random()*questions.length)];
+
+const card=document.createElement("div");
+card.className="card";
+card.innerHTML=`<b>問題：</b>${current.q}`;
+
+if(current.type==="input"){
+const input=document.createElement("input");
+card.appendChild(input);
+
+const btn=document.createElement("button");
+btn.textContent="回答";
+btn.onclick=()=>judge(input.value,card);
+card.appendChild(btn);
+}
+
+if(current.type==="choice"){
+current.choices.forEach(c=>{
+const btn=document.createElement("button");
+btn.textContent=c;
+btn.onclick=()=>judge(c,card);
+card.appendChild(btn);
+});
+}
+
+quiz.appendChild(card);
+}
+
+function judge(ans,card){
+total++;
+
+const result=document.createElement("div");
+if(ans==current.answer){
+correct++;
+result.innerHTML="<span class='correct'>正解！</span>";
+}else{
+result.innerHTML=`<span class='wrong'>不正解</span> 正解：${current.answer}`;
+}
+
+const ex=document.createElement("div");
+ex.className="explain";
+ex.textContent="解説："+current.explain;
+
+card.appendChild(result);
+card.appendChild(ex);
+updateScore();
+}
+
+updateScore();
+nextQuestion();
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
